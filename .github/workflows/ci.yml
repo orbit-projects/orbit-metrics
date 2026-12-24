@@ -56,3 +56,10 @@ jobs:
           python -m pip_audit --skip-editable --progress-spinner off
       - name: Build wheel and source distribution
         run: python -m build
+      - name: Install and import built distributions
+        run: |
+          python -m pip install --no-deps --target "$RUNNER_TEMP/orbit-metrics-wheel" dist/*.whl
+          python -m pip install --no-deps --target "$RUNNER_TEMP/orbit-metrics-sdist" dist/*.tar.gz
+          cd "$RUNNER_TEMP"
+          TARGET="$RUNNER_TEMP/orbit-metrics-wheel" PYTHONPATH="$RUNNER_TEMP/orbit-metrics-wheel" python -c 'import os, pathlib, orbit_metrics; assert pathlib.Path(orbit_metrics.__file__).resolve().is_relative_to(pathlib.Path(os.environ["TARGET"]))'
+          TARGET="$RUNNER_TEMP/orbit-metrics-sdist" PYTHONPATH="$RUNNER_TEMP/orbit-metrics-sdist" python -c 'import os, pathlib, orbit_metrics; assert pathlib.Path(orbit_metrics.__file__).resolve().is_relative_to(pathlib.Path(os.environ["TARGET"]))'

@@ -18,6 +18,10 @@ python -m pip_audit --skip-editable --progress-spinner off
 
 Optional SDKs and live-service tests are described by the package README. Do not run an opt-in live test against a shared or production service unless its own documentation explicitly supports that use.
 
+CI builds both distributions, installs each into a separate target directory, and imports
+`orbit_metrics` from outside the checkout on CPython 3.11–3.14. This checks the built archives;
+it does not validate a published package index or an exporter adapter's live backend.
+
 ## Contribution expectations
 
 Add focused regression coverage for behavior changes. Update the README and relevant guide when a contract, configuration option, security property, lifecycle rule, or operational assumption changes. Report the exact versions and services exercised; local checks do not imply hosted CI or release validation.

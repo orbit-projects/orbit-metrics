@@ -10,7 +10,8 @@ Python 3.11 through 3.14 and is currently alpha.
 Install the capability and Core's snapshot models:
 
 ```bash
-python -m pip install orbit-core orbit-metrics
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install -e ./orbit-core -e ./orbit-metrics
 ```
 
 An exporter accepts a tuple of detached, immutable Core `MetricSnapshot` values. It returns its
